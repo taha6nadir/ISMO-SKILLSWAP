@@ -43,6 +43,78 @@
 
 ---
 
+## 📸 Aperçu de l’interface
+
+Captures de l’application en versions desktop et mobile.
+
+### Connexion
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/connexion-desktop.png" alt="Connexion — desktop" width="680"> | <img src="screenshots/connexion-mobile.png" alt="Connexion — mobile" width="220"> |
+
+### Inscription
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/inscription-desktop.png" alt="Inscription — desktop" width="680"> | <img src="screenshots/inscription-mobile.png" alt="Inscription — mobile" width="220"> |
+
+### Formulaire d’inscription
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/inscription-formulaire-desktop.png" alt="Formulaire d’inscription — desktop" width="680"> | <img src="screenshots/inscription-formulaire-mobile.png" alt="Formulaire d’inscription — mobile" width="220"> |
+
+### Tableau de bord stagiaire
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/tableau-stagiaire-desktop.png" alt="Tableau de bord stagiaire — desktop" width="680"> | <img src="screenshots/tableau-stagiaire-mobile.png" alt="Tableau de bord stagiaire — mobile" width="220"> |
+
+### Tableau de bord formateur
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/tableau-formateur-desktop.png" alt="Tableau de bord formateur — desktop" width="680"> | <img src="screenshots/tableau-formateur-mobile.png" alt="Tableau de bord formateur — mobile" width="220"> |
+
+### Tableau de bord administrateur
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/tableau-admin-desktop.png" alt="Tableau de bord administrateur — desktop" width="680"> | <img src="screenshots/tableau-admin-mobile.png" alt="Tableau de bord administrateur — mobile" width="220"> |
+
+### Marketplace
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/marketplace-desktop.png" alt="Marketplace — desktop" width="680"> | <img src="screenshots/marketplace-mobile.png" alt="Marketplace — mobile" width="220"> |
+
+### Mes compétences
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/mes-competences-desktop.png" alt="Mes compétences — desktop" width="680"> | <img src="screenshots/mes-competences-mobile.png" alt="Mes compétences — mobile" width="220"> |
+
+### Gestion des compétences
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/gestion-competences-desktop.png" alt="Gestion des compétences — desktop" width="680"> | <img src="screenshots/gestion-competences-mobile.png" alt="Gestion des compétences — mobile" width="220"> |
+
+### Passeport de compétences
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/passeport-desktop.png" alt="Passeport de compétences — desktop" width="680"> | <img src="screenshots/passeport-mobile.png" alt="Passeport de compétences — mobile" width="220"> |
+
+### Profil public
+
+| Desktop | Mobile |
+| :---: | :---: |
+| <img src="screenshots/profil-public-desktop.png" alt="Profil public — desktop" width="680"> | <img src="screenshots/profil-public-mobile.png" alt="Profil public — mobile" width="220"> |
+
+---
+
 ## 📂 Structure des Livrables
 * Code source PHP complet
 * Rapport de projet PDF (incluant la planification, les captures d'écran et la gestion d'équipe)
