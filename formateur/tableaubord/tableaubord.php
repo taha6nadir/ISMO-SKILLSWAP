@@ -27,16 +27,14 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../1-css/style.css">
     <link rel="stylesheet" href="tableaubord.css">
-    <title>Document</title>
+    <title>ISMO SkillSwap – Tableau de bord formateur</title>
 
+  <link rel="stylesheet" href="../../1-css/style.css">
+  <link rel="stylesheet" href="../../1-css/dashboard.css">
 </head>
 
-<body>
+<body class="app dashboard-page">
     <div class="layout">
         <?php
 $base = '../../';
@@ -45,40 +43,20 @@ $activeNav = 'dashboard';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-        <main class="main">
-            <div class="page-title">
-                <h1 class="texte-title">Tableau de bord Formateur</h1>
-                <p class="eyebrow">Vue d'ensemble de l'activité des stagiaires</p>
-            </div>
+        <main id="main-content" tabindex="-1" class="main">
+      <div class="dashboard-intro">
+        <h1>Tableau de bord formateur</h1>
+        <p>Vue d’ensemble de l’activité des stagiaires</p>
+      </div>
 
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3>Stagiaires actifs</h3>
-                    <div class="val"><?php echo $stagiairesActifs; ?></div>
-                    <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                    </svg>
-                </div>
-                <div class="stat-card">
-                    <h3>Compétences en attente</h3>
-                    <div class="val"><?php echo $competencesEnAttente; ?></div>
-                    <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                    </svg>
-                </div>
-                <div class="stat-card">
-                    <h3>Aides échangées</h3>
-                    <div class="val"><?php echo $aidesEchangees; ?> <span class="trend">+<?php echo $aidesSemaine; ?>
-                            cette semaine</span></div>
-                    <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                    </svg>
-                </div>
-            </div>
+      <?php
+      $metrics = [
+          ['label' => 'Stagiaires actifs', 'value' => $stagiairesActifs, 'icon' => 'users'],
+          ['label' => 'Compétences en attente', 'value' => $competencesEnAttente, 'icon' => 'clipboard'],
+          ['label' => 'Aides échangées', 'value' => $aidesEchangees, 'icon' => 'handshake', 'note' => '+' . $aidesSemaine . ' cette semaine'],
+      ];
+      include __DIR__ . '/../../partials/metrics.php';
+      ?>
 
             <div class="panels-grid">
                 <div class="panel">

@@ -30,16 +30,11 @@ try{
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modération</title>
-  <link rel="stylesheet" href="../../1-css/style.css?v=2" />
   <link rel="stylesheet" href="mode.css?v=2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link rel="stylesheet" href="../../1-css/style.css" />
 </head>
 
-<body>
+<body class="app">
   <div class="layout">
     <?php
 $base = '../../';
@@ -48,7 +43,7 @@ $activeNav = 'moderation';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="content-area">
+    <main id="main-content" tabindex="-1" class="content-area">
       <div class="page-header">
         <div>
           <h1>Modération</h1>

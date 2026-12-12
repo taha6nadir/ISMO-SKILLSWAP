@@ -67,9 +67,6 @@ $showModalModif = (isset($_GET['edit']) && $editBadge) || !empty($modifErrors);
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Badges</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="../../1-css/style.css">
   <link rel="stylesheet" href="badges.css">
   <style>
     .stats-grid {
@@ -82,7 +79,7 @@ $showModalModif = (isset($_GET['edit']) && $editBadge) || !empty($modifErrors);
       background: white;
       padding: 24px;
       border-radius: 16px;
-      border: 1px solid #f1f0fa;
+      border: 1px solid var(--border);
       position: relative;
       transition: transform 0.2s, box-shadow 0.2s;
     }
@@ -92,13 +89,13 @@ $showModalModif = (isset($_GET['edit']) && $editBadge) || !empty($modifErrors);
     }
     .stat-card h3 {
       font-size: 0.875rem;
-      color: #6f6c8f;
+      color: var(--muted);
       margin-bottom: 12px;
     }
     .stat-card .val {
       font-size: 2rem;
       font-weight: 700;
-      color: #17143a;
+      color: var(--navy);
     }
     .modal-window {
       display: none;
@@ -126,35 +123,35 @@ $showModalModif = (isset($_GET['edit']) && $editBadge) || !empty($modifErrors);
     }
     .modal-window .modal-header h2 { margin: 0; font-size: 1.2rem; }
     .modal-window .modal-close {
-      background: none; border: none; font-size: 26px; color: #6f6c8f;
+      background: none; border: none; font-size: 26px; color: var(--muted);
       cursor: pointer; width: 36px; height: 36px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
     }
-    .modal-window .modal-close:hover { background: #f5f6fe; }
+    .modal-window .modal-close:hover { background: var(--canvas); }
     .modal-window .modal-body {
       display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;
     }
-    .modal-window .modal-label { font-weight: 600; font-size: 0.85rem; color: #12102a; }
+    .modal-window .modal-label { font-weight: 600; font-size: 0.85rem; color: var(--text); }
     .modal-window .modal-input {
-      padding: 12px 14px; border: 1px solid #e9e8f5; border-radius: 12px;
-      font-size: 0.9rem; font-family: 'Manrope', sans-serif; outline: none; width: 100%;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: 0.9rem; font-family: var(--font-ui); outline: none; width: 100%;
     }
     .modal-window .modal-input:focus { border-color: #6d5ef8; }
     .modal-window .modal-footer {
       display: flex; gap: 10px; justify-content: flex-end;
     }
     .modal-window .btn-cancel {
-      background: #f5f6fe; color: #12102a; display: inline-flex; align-items: center;
+      background: var(--canvas); color: var(--text); display: inline-flex; align-items: center;
       justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px;
-      border: none; cursor: pointer; font-weight: 600; font-family: 'Manrope', sans-serif;
+      border: none; cursor: pointer; font-weight: 600; font-family: var(--font-ui);
     }
-    .modal-window .btn-cancel:hover { background: #e8e6f5; }
+    .modal-window .btn-cancel:hover { background: var(--border); }
     .modal-window .btn-primary {
-      background: #17143a; color: #fff; display: inline-flex; align-items: center;
+      background: var(--navy); color: #fff; display: inline-flex; align-items: center;
       justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px;
-      border: none; cursor: pointer; font-weight: 600; font-family: 'Manrope', sans-serif;
+      border: none; cursor: pointer; font-weight: 600; font-family: var(--font-ui);
     }
-    .modal-window .btn-primary:hover { background: #201a4a; }
+    .modal-window .btn-primary:hover { background: var(--navy-mid); }
     .toast {
       padding: 16px 20px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
       margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
@@ -178,9 +175,10 @@ $showModalModif = (isset($_GET['edit']) && $editBadge) || !empty($modifErrors);
       display: inline-block;
     }
   </style>
+  <link rel="stylesheet" href="../../1-css/style.css">
 </head>
 
-<body>
+<body class="app">
   <div class="layout">
     <?php
 $base = '../../';
@@ -189,7 +187,7 @@ $activeNav = 'badges';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="main">
+    <main id="main-content" tabindex="-1" class="main">
       <section class="content-area">
         <?php if (isset($_GET["msg"])): ?>
           <div id="toastMsg" class="toast success"><?= icon('check') ?> <?php echo $_GET["msg"]; ?></div>

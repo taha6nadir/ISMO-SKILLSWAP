@@ -45,13 +45,12 @@ try {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Tableau de bord</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="../../1-css/style.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../1-css/style.css">
+  <link rel="stylesheet" href="../../1-css/dashboard.css">
 </head>
 
-<body>
+<body class="app dashboard-page">
 
   <div class="layout">
 
@@ -62,64 +61,26 @@ $activeNav = 'dashboard';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-  <main class="main">
-    <div class="page-title">Tableau de bord</div>
-    <div class="page-sub">Vue d'ensemble de vos activités</div>
-
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-header">
-          <span class="stat-label">Aides données</span>
-          <svg class="stat-icon" viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M6 20v-2a6 6 0 0 1 12 0v2" />
-          </svg>
-        </div>
-        <div class="stat-value"><?php echo $aidesDonnees; ?></div>
+  <main id="main-content" tabindex="-1" class="main">
+      <div class="dashboard-intro">
+        <h1>Tableau de bord</h1>
+        <p>Vue d’ensemble de vos activités</p>
       </div>
 
-
-      <div class="stat-card">
-        <div class="stat-header">
-          <span class="stat-label">Compétences</span>
-          <svg class="stat-icon" viewBox="0 0 24 24">
-            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-            <polyline points="17 6 23 6 23 12" />
-          </svg>
-        </div>
-        <div class="stat-value"><?php echo $competencesVal; ?></div>
-
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-header">
-          <span class="stat-label">Points</span>
-          <svg class="stat-icon" viewBox="0 0 24 24">
-            <polyline points="8 6 2 12 8 18" />
-            <polyline points="16 6 22 12 16 18" />
-          </svg>
-        </div>
-        <div class="stat-value"><?php echo $_SESSION['score']; ?></div>
-
-      </div>
-      <div class="stat-card">
-        <div class="stat-header">
-          <span class="stat-label">Note moyenne</span>
-          <svg class="stat-icon" viewBox="0 0 24 24">
-            <path d="M12 2L2 7l10 5 10-5-10-5z" />
-            <path d="M2 17l10 5 10-5" />
-            <path d="M2 12l10 5 10-5" />
-          </svg>
-        </div>
-        <div class="stat-value"><?php echo $noteMoy; ?></div>
-      </div>
-    </div>
+      <?php
+      $metrics = [
+          ['label' => 'Aides données', 'value' => $aidesDonnees, 'icon' => 'handshake'],
+          ['label' => 'Compétences validées', 'value' => $competencesVal, 'icon' => 'tag'],
+          ['label' => 'Points', 'value' => $_SESSION['score'], 'icon' => 'target'],
+          ['label' => 'Note moyenne', 'value' => $noteMoy, 'icon' => 'star'],
+      ];
+      include __DIR__ . '/../../partials/metrics.php';
+      ?>
 
     <div class="bottom-grid">
 
       <div class="card">
-        <div class="card-title">Mes Badges</div>
+        <h2 class="card-title"><?= icon('award') ?> Mes Badges</h2>
         <?php if (count($mesBadges) == 0): ?>
           <div style="font-size:0.85rem; color:var(--gray-text); text-align:center; padding:20px 0;">
             Aucun badge confirmé pour le moment.<br />Votre formateur vous en attribuera.
@@ -145,7 +106,7 @@ $activeNav = 'dashboard';
 
 
       <div class="card">
-        <div class="card-title">Top Mentors</div>
+        <h2 class="card-title"><?= icon('users') ?> Top Mentors</h2>
         <?php if (count($topMentors) == 0): ?>
           <div style="font-size:0.85rem; color:var(--gray-text); text-align:center; padding:20px 0;">
             Aucun mentor pour le moment.
@@ -176,7 +137,7 @@ $activeNav = 'dashboard';
 
 
       <div class="card">
-        <div class="card-title">Demandes récentes</div>
+        <h2 class="card-title"><?= icon('clipboard') ?> Demandes récentes</h2>
         <?php if (count($demandesRecentes) == 0): ?>
           <div style="font-size:0.85rem; color:var(--gray-text); text-align:center; padding:20px 0;">
             Aucune demande pour le moment.
@@ -215,7 +176,6 @@ $activeNav = 'dashboard';
 
   </div>
 
-  <div class="help-btn">?</div>
 
   <script>
     function setPage(el, page) {

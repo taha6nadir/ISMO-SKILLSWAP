@@ -1,7 +1,7 @@
 html,
 body {
-    font-family: 'Manrope', sans-serif;
-    background: var(--bg-body);
+    font-family: var(--font-ui);
+    background: var(--canvas);
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     -webkit-font-smoothing: antialiased;
@@ -14,7 +14,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     letter-spacing: -0.02em;
 }
 
@@ -31,7 +31,7 @@ h6 {
 
 .page-title h1 {
     font-size: 28px;
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
 }
 
 .main {
@@ -47,7 +47,7 @@ h6 {
   letter-spacing: 0.12em;
 }
 .page-title p {
-    color: #6f6c8f;
+    color: var(--muted);
     margin-bottom: 30px;
 }
 
@@ -68,21 +68,21 @@ h6 {
     top: 50%;
     transform: translateY(-50%);
     width: 18px;
-    color: #a5a3bf;
+    color: var(--muted);
 }
 
 .search-wrapper input {
     width: 90%;
     padding: 12px 12px 12px 45px;
     border-radius: 10px;
-    border: 1px solid #e8e6f5;
+    border: 1px solid var(--border);
     background: white;
 }
 
 .filiere-select {
     padding: 0 15px;
     border-radius: 10px;
-    border: 1px solid #e8e6f5;
+    border: 1px solid var(--border);
     height: 45px;
     background: white;
     color: var(--navy);
@@ -101,7 +101,7 @@ h6 {
     background: white;
     padding: 24px 20px;
     border-radius: 15px;
-    border: 1px solid #f1f0fb;
+    border: 1px solid var(--canvas);
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
@@ -113,18 +113,18 @@ h6 {
 
 .stat-v-label {
     font-size: 14px;
-    color: #6f6c8f;
+    color: var(--muted);
 }
 
 .red-stat .stat-v-num {
-    color: #f43f5e;
+    color: var(--danger);
 }
 
 .v-card-item {
     background: white;
     border-radius: 15px;
     padding: 25px;
-    border: 1px solid #f1f0fb;
+    border: 1px solid var(--canvas);
 }
 
 .v-card-header {
@@ -137,7 +137,7 @@ h6 {
 .v-avatar {
     width: 45px;
     height: 45px;
-    background: #7c3aed;
+    background: var(--accent);
     color: white;
     border-radius: 50%;
     display: flex;
@@ -154,20 +154,20 @@ h6 {
 
 .v-level-tag {
     font-size: 11px;
-    background: #f1f0fb;
+    background: var(--canvas);
     padding: 3px 8px;
     border-radius: 5px;
     margin-left: 8px;
-    color: #6f6c8f;
+    color: var(--muted);
 }
 
 .v-student-name {
     font-size: 14px;
-    color: #6f6c8f;
+    color: var(--muted);
 }
 
 .v-justification {
-    background: #f7f7fd;
+    background: var(--canvas);
     padding: 15px;
     border-radius: 10px;
     font-size: 14px;
@@ -179,13 +179,13 @@ h6 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #f1f0fb;
+    border-top: 1px solid var(--canvas);
     padding-top: 15px;
 }
 
 .v-date {
     font-size: 13px;
-    color: #a5a3bf;
+    color: var(--muted);
 }
 
 .v-buttons {
@@ -194,7 +194,7 @@ h6 {
 }
 
 .v-btn-refuse {
-    background: #f43f5e;
+    background: var(--danger);
     color: white;
     border: none;
     padding: 8px 20px;
@@ -220,7 +220,7 @@ h6 {
 .filiere-select {
     padding: 10px 40px 10px 20px;
     border-radius: 12px;
-    border: 1px solid #e8e6f5;
+    border: 1px solid var(--border);
     background: white;
     color: var(--navy);
     font-weight: 500;

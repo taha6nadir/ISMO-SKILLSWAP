@@ -1,19 +1,4 @@
-:root {
-    --navy: #17143a;
-    --navy-mid: #201a4a;
-    --navy-light: #2a1b5e;
-    --accent: #7c3aed;
-    --accent-soft: #8b5cf6;
-    --white: #ffffff;
-    --gray-bg: #f5f4fc;
-    --gray-text: #6f6c8f;
-    --border: #e8e6f5;
-    --text-dark: #17143a;
-    --sidebar-w: 220px;
-    --header-h: 64px;
-    --green: #10b981;
-    --orange: #fb923c;
-}
+
 
 * {
     box-sizing: border-box;
@@ -23,7 +8,7 @@ html,
 body {
     height: 100%;
     margin: 0;
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     background: var(--gray-bg);
     color: var(--text-dark);
 }
@@ -39,7 +24,7 @@ body {
 }
 
 .page-title {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: 4px;
@@ -179,7 +164,7 @@ select {
 }
 
 .demande-card h2 {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     font-size: 1.1rem;
     margin: 0 0 8px;
     color: var(--text-dark);
@@ -210,13 +195,13 @@ select {
 
 .badge-status.ouvert {
   background: #e0e7ff;
-  color: #6d28d9;
+  color: var(--accent-hover);
   border: 1px solid #c4b5fd;
 }
 
 .badge-status.en_coure{
   background: #f3e8ff;
-  color: #7c3aed;
+  color: var(--accent);
   border: 1px solid #d8b4fe;
 }
 
@@ -377,7 +362,7 @@ select {
   padding: 12px 14px;
   font-size: 0.9rem;
   font-weight: 600;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   background: var(--accent);
   color: var(--white);
   cursor: pointer;
@@ -568,16 +553,16 @@ select {
 
 .demande-card.resolu {
   opacity: 0.85;
-  border-left: 4px solid #059669;
+  border-left: 4px solid var(--success);
 }
 
 .demande-card.resolu .card-header h2 {
-  color: #6f6c8f;
+  color: var(--muted);
 }
 
 .resolu-info {
   font-size: 0.85rem;
-  color: #059669;
+  color: var(--success);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -606,21 +591,21 @@ select {
 .modal-label {
   font-weight: 600;
   font-size: 0.85rem;
-  color: #12102a;
+  color: var(--text);
 }
 
 .modal-input {
   padding: 12px 14px;
-  border: 1px solid #e9e8f5;
+  border: 1px solid var(--border);
   border-radius: 12px;
   font-size: 0.9rem;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   outline: none;
   width: 100%;
 }
 
 .modal-input:focus {
-  border-color: #7c3aed;
+  border-color: var(--accent);
 }
 
 .modal-footer {
@@ -630,8 +615,8 @@ select {
 }
 
 .btn-cancel {
-  background: #f5f6fe;
-  color: #12102a;
+  background: var(--canvas);
+  color: var(--text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -641,15 +626,15 @@ select {
   border: none;
   cursor: pointer;
   font-weight: 600;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
 }
 
 .btn-cancel:hover {
-  background: #e8e6f5;
+  background: var(--border);
 }
 
 .btn-primary {
-  background: #17143a;
+  background: var(--navy);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -660,11 +645,11 @@ select {
   border: none;
   cursor: pointer;
   font-weight: 600;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
 }
 
 .btn-primary:hover {
-  background: #201a4a;
+  background: var(--navy-mid);
 }
 
 @media (max-width: 960px) {

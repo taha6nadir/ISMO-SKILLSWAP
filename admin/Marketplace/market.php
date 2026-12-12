@@ -47,15 +47,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Marketplace Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../../1-css/style.css" />
   <link rel="stylesheet" href="../../1-css/marcketplace.css" />
 
+  <link rel="stylesheet" href="../../1-css/style.css" />
 </head>
 
-<body>
+<body class="app marketplace-page">
   <div class="layout">
     <?php
 $base = '../../';
@@ -64,14 +61,14 @@ $activeNav = 'marketplace';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="main" data-role="admin">
+    <main id="main-content" tabindex="-1" class="main" data-role="admin">
       <div class="page-header">
         <div>
-          <div class="page-title">Marketplace Admin</div>
+          <h1 class="page-title">Marketplace Admin</h1>
           <div class="page-sub">Gérez les demandes d'aide des stagiaires et surveillez l'activité du marketplace.</div>
         </div>
         <?php if (false): ?>
-        <button type="button" class="btn btn-primary" onclick="ouvrirModal('modalAjout')">+ publier une demande</button>
+        <button type="button" class="btn btn-primary" onclick="ouvrirModal('modalAjout')"><?= icon('plus') ?> Publier une demande</button>
         <?php endif; ?>
       </div>
 
@@ -82,11 +79,11 @@ $activeNav = 'marketplace';
               <circle cx="11" cy="11" r="7" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input name="search" type="search" placeholder="Rechercher par mot-clé, compétence, technologie..."
+            <input name="search" type="search" aria-label="Rechercher une demande" placeholder="Rechercher par mot-clé, compétence, technologie..."
               value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>" />
           </div>
           <div class="control-group right-group">
-            <select name="filiere">
+            <select name="filiere" aria-label="Filière">
               <option value="all">Toutes les filières</option>
               <?php
               include_once("../../database/config.php");

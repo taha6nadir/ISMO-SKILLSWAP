@@ -81,16 +81,12 @@ try{
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Tableau de bord Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
   <link rel="stylesheet" href="table.css" />
   <link rel="stylesheet" href="../../1-css/style.css" />
+  <link rel="stylesheet" href="../../1-css/dashboard.css">
 </head>
 
-<body>
+<body class="app dashboard-page">
   <div class="layout">
     <?php
 $base = '../../';
@@ -99,49 +95,24 @@ $activeNav = 'dashboard';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="content-area">
-      <section class="hero-section">
-        <h1>Tableau de bord Admin</h1>
-        <p>Vue d'ensemble de la plateforme</p>
-      </section>
+    <main id="main-content" tabindex="-1" class="content-area">
+      <div class="dashboard-intro">
+        <h1>Tableau de bord admin</h1>
+        <p>Vue d’ensemble de la plateforme</p>
+      </div>
 
-      <section class="stats-grid">
-        <article class="stat-card">
-          <div class="stat-head">
-            <strong>Utilisateurs inscrits</strong>
-            <span class="stat-icon icon-users"></span>
-          </div>
-          <div class="stat-number"><?php echo $utiinscrit; ?></div>
-          <div class="stat-note"><span>+<?php echo $utiinscritce_mois; ?></span> ce mois</div>
-        </article>
-        
-        <article class="stat-card">
-          <div class="stat-head">
-            <strong>Utilisateurs actifs</strong>
-            <span class="stat-icon icon-active"></span>
-          </div>
-          <div class="stat-number"><?php echo $utiactif; ?></div>
-          <div class="stat-note">&nbsp;</div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-head">
-            <strong>Comptes suspendus</strong>
-            <span class="stat-icon icon-suspend"></span>
-          </div>
-          <div class="stat-number"><?php echo $utisuspendu; ?></div>
-          <div class="stat-note">&nbsp;</div>
-        </article>
-        <?php if ($pubsignal > 0): ?>
-        <article class="stat-card">
-          <div class="stat-head">
-            <strong>Publications signalées</strong>
-            <span class="stat-icon icon-flag"></span>
-          </div>
-          <div class="stat-number"><?php echo $pubsignal; ?></div>
-          <div class="stat-note">&nbsp;</div>
-        </article>
-        <?php endif; ?>
-      </section>
+      <?php
+      $metrics = [
+          ['label' => 'Utilisateurs inscrits', 'value' => $utiinscrit, 'icon' => 'users', 'note' => '+' . $utiinscritce_mois . ' ce mois'],
+          ['label' => 'Utilisateurs actifs', 'value' => $utiactif, 'icon' => 'check'],
+          ['label' => 'Comptes suspendus', 'value' => $utisuspendu, 'icon' => 'lock'],
+      ];
+      if ($pubsignal > 0) {
+          $metrics[] = ['label' => 'Publications signalées', 'value' => $pubsignal, 'icon' => 'alert'];
+      }
+      include __DIR__ . '/../../partials/metrics.php';
+      ?>
+
       <?php if ($pubsignal > 0 || $utienattente > 0): ?>
       <section class="alert-panel">
         <div class="alert-header">

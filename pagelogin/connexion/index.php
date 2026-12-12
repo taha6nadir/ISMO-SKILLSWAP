@@ -63,113 +63,60 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Connexion</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="connexion.css" />
+  <link rel="stylesheet" href="../../1-css/style.css" />
+  <link rel="stylesheet" href="../../1-css/auth.css" />
 </head>
 
-<body>
-
-  <aside class="left">
-    <div class="jsp">
-      <div class="brand">
-        <h1>ISMO-SkillSwap</h1>
-        <p>Plateforme d'échange de compétences ISMO Tétouan</p>
-      </div>
-    </div>
-    <div class="features">
-      <h2>Pourquoi SkillSwap ?</h2>
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </div>
-        <span class="feature-text">Valorisez vos compétences et progressez ensemble</span>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </div>
-        <span class="feature-text">Obtenez de l'aide de vos pairs en temps réel</span>
-      </div>
-
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </div>
-        <span class="feature-text">Gagnez des badges et des points de reconnaissance</span>
-      </div>
-
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </div>
-        <span class="feature-text">Construisez votre passeport de compétences</span>
-      </div>
-    </div>
-
-    <p class="footer-text">© 2026 ISMO Tétouan – Institut Spécialisé dans les métiers de l'offshoring</p>
-  </aside>
+<body class="auth">
+  <?php include __DIR__ . '/../../partials/auth-panel.php'; ?>
 
   <main class="right">
     <div class="card">
       <?php if ($msg): ?>
-        <div id="toastMsg" class="toast success"><?php echo htmlspecialchars($msg); ?></div>
+        <div id="toastMsg" class="toast success" role="status"><?php echo htmlspecialchars($msg); ?></div>
       <?php endif; ?>
       <?php if ($error): ?>
-        <div id="toastMsg" class="toast error"><?php echo htmlspecialchars($error); ?></div>
+        <div id="toastMsg" class="toast error" role="alert"><?php echo htmlspecialchars($error); ?></div>
       <?php endif; ?>
-      <h2>Connexion</h2>
+      <h1>Connexion</h1>
       <p class="subtitle">Accédez à votre espace personnel</p>
 
-      <div class="field">
-        <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="POST">
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="votre.email@ismo.ma" autocomplete="email" value="<?= htmlspecialchars($rememberedEmail) ?>" />
-            <?php if (isset($err['email']))
-              echo '<div style="color: red;">' . htmlspecialchars($err['email']) . '</div>'; ?>
-          </div>
+      <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="POST">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="votre.email@ismo.ma" autocomplete="email" value="<?= htmlspecialchars($rememberedEmail) ?>"
+            <?= isset($err['email']) ? 'aria-invalid="true" aria-describedby="email-error"' : '' ?> />
+          <?php if (isset($err['email'])): ?>
+            <div id="email-error" class="field-error" role="alert"><?= htmlspecialchars($err['email']) ?></div>
+          <?php endif; ?>
+        </div>
+        <div class="field">
           <label for="password">Mot de passe</label>
           <div class="password-wrapper">
             <input type="password" id="password" name="password" placeholder="••••••••"
-              autocomplete="current-password" />
-            <?php if (isset($err['password']))
-              echo '<div style="color: red;">' . htmlspecialchars($err['password']) . '</div>'; ?>
+              autocomplete="current-password" <?= isset($err['password']) ? 'aria-invalid="true" aria-describedby="password-error"' : '' ?> />
             <button type="button" class="toggle-pw" onclick="togglePassword('password', this)"
-              aria-label="Afficher le mot de passe">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
+              aria-label="Afficher le mot de passe" aria-pressed="false">
+              <?= icon('eye') ?>
             </button>
           </div>
-      </div>
+          <?php if (isset($err['password'])): ?>
+            <div id="password-error" class="field-error" role="alert"><?= htmlspecialchars($err['password']) ?></div>
+          <?php endif; ?>
+        </div>
 
-      <div class="row-options">
-        <label class="remember">
-          <input type="checkbox" name="remember" id="remember" <?= $rememberedEmail ? 'checked' : '' ?> />
-          <span>Se souvenir de moi</span>
-        </label>
-        <a href="#" class="forgot">Mot de passe oublié ?</a>
-      </div>
-
-      <button class="btn-primary">Se connecter</button>
-
-      <p class="register">Pas encore de compte ? <a href="../inscription/inscription.php">S'inscrire</a></p>
-
+        <div class="row-options">
+          <label class="remember">
+            <input type="checkbox" name="remember" id="remember" <?= $rememberedEmail ? 'checked' : '' ?> />
+            <span>Se souvenir de moi</span>
+          </label>
+        </div>
+        <button class="btn-primary">Se connecter</button>
+        <p class="register">Pas encore de compte ? <a href="../inscription/inscription.php">S'inscrire</a></p>
+      </form>
     </div>
-    </form>
   </main>
-  <div class="help-btn">?</div>
+
 
   <script>
     function dismissToast() {
@@ -185,14 +132,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       setTimeout(dismissToast, 4500);
     <?php endif; ?>
     function togglePassword(inputId, btnEl) {
-      var inp = document.getElementById(inputId);
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        btnEl.classList.add('visible');
-      } else {
-        inp.type = 'password';
-        btnEl.classList.remove('visible');
-      }
+      const input = document.getElementById(inputId);
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      btnEl.classList.toggle('visible', visible);
+      btnEl.setAttribute('aria-pressed', String(visible));
     }
   </script>
 

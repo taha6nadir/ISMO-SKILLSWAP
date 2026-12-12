@@ -1,18 +1,4 @@
-:root {
-  --bg: #f0effa;
-  --surface: #ffffff;
-  --surface-soft: #f5f6fe;
-  --border: #e6e4f4;
-  --text: #12102a;
-  --muted: #6f6c8f;
-  --blue: #6366f1;
-  --blue-soft: #ede9fe;
-  --green: #059669;
-  --orange: #f59e0b;
-  --danger: #f43f5e;
-  --warning: #fb923c;
-  --radius: 24px;
-}
+
 
 * {
   box-sizing: border-box;
@@ -20,8 +6,8 @@
 
 html,
 body {
-    font-family: 'Manrope', sans-serif;
-    background: #f7f7fd;
+    font-family: var(--font-ui);
+    background: var(--canvas);
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     -webkit-font-smoothing: antialiased;
@@ -34,7 +20,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     letter-spacing: -0.02em;
 }
 
@@ -57,7 +43,7 @@ input {
 .content-area {
   padding: 0 14px 100px 0;
   min-height: calc(100vh - var(--header-h, 64px));
-  background: #f7f7fd;
+  background: var(--canvas);
   flex: 1;
 }
 
@@ -132,10 +118,10 @@ input {
 
 .stat-card strong {
   display: block;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 2.5rem;
   font-weight: 800;
-  color: #17143a;
+  color: var(--navy);
 }
 
 .stat-card.danger strong {
@@ -185,10 +171,10 @@ input {
 
 .publication-info h2 {
   margin: 0 0 12px;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.1rem;
   font-weight: 700;
-  color: #17143a;
+  color: var(--navy);
   letter-spacing: -0.1px;
 }
 
@@ -207,7 +193,7 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: 0.85rem;
   flex-shrink: 0;
@@ -223,7 +209,7 @@ input {
 .card-user-name {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #17143a;
+  color: var(--navy);
 }
 
 .date {
@@ -238,10 +224,10 @@ input {
 }
 
 .report-count .count {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.4rem;
   font-weight: 800;
-  color: #17143a;
+  color: var(--navy);
 }
 
 .report-count .label {
@@ -255,7 +241,7 @@ input {
   background: var(--surface-soft);
   border-radius: 10px;
   font-size: 0.95rem;
-  color: #17143a;
+  color: var(--navy);
   line-height: 1.5;
 }
 
@@ -297,7 +283,7 @@ input {
 
 .btn-keep {
   flex: 1;
-  background: #17143a;
+  background: var(--navy);
   color: #ffffff;
   border: none;
   padding: 12px 20px;
@@ -308,7 +294,7 @@ input {
 }
 
 .btn-keep:hover {
-  background: #201a4a;
+  background: var(--navy-mid);
 }
 
 .btn-delete {

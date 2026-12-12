@@ -133,78 +133,35 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ISMO-SkillSwap – Inscription</title>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-        rel="stylesheet" />
+    <link rel="stylesheet" href="../../1-css/style.css">
+    <link rel="stylesheet" href="../../1-css/auth.css">
     <link rel="stylesheet" href="inscription.css">
 </head>
 
-<body>
-    <div class="left">
-        <div class="brand-wrapper">
-            <div class="jsp">
-                <div class="brand">
-                    <h1>ISMO-SkillSwap</h1>
-                    <p>Plateforme d'échange de compétences ISMO Tétouan</p>
-                </div>
-            </div>
-        </div>
-        <div class="features">
-            <h2>Rejoignez la communauté</h2>
-            <div class="feature-item">
-                <div class="feature-icon"><svg viewBox="0 0 24 24">
-                        <path d="M20 6L9 17l-5-5" />
-                    </svg></div>
-                <span class="feature-text">Créez votre profil de compétences</span>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon"><svg viewBox="0 0 24 24">
-                        <path d="M20 6L9 17l-5-5" />
-                    </svg></div>
-                <span class="feature-text">Partagez vos connaissances avec vos pairs</span>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon"><svg viewBox="0 0 24 24">
-                        <path d="M20 6L9 17l-5-5" />
-                    </svg></div>
-                <span class="feature-text">Développez votre expertise reconnue</span>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon"><svg viewBox="0 0 24 24">
-                        <path d="M20 6L9 17l-5-5" />
-                    </svg></div>
-                <span class="feature-text">Accédez à l'entraide collaborative</span>
-            </div>
-        </div>
-        <p class="footer-text">© 2026 ISMO Tétouan – Institut Spécialisé dans les métiers de l'offshoring</p>
-    </div>
+<body class="auth">
+    <?php include __DIR__ . '/../../partials/auth-panel.php'; ?>
 
     <main class="right">
         <div class="step <?= !empty($err) ? '' : 'active' ?>" id="step-role">
             <div class="role-step">
-                <h2>Inscription</h2>
+                <h1>Inscription</h1>
                 <p class="subtitle">Choisissez votre rôle pour commencer</p>
                 <div class="role-cards">
-                    <div class="role-card" data-role="stagiaire" onclick="selectRole(this)">
-                        <div class="role-icon stagiaire">🎓</div>
-                        <div class="role-info">
-                            <h3>Stagiaire</h3>
-                            <p>Apprenez, échangez des compétences et progressez avec vos pairs</p>
-                        </div>
-                        <div class="role-check"></div>
-                    </div>
+                    <button type="button" class="role-card" data-role="stagiaire" aria-pressed="false" onclick="selectRole(this)">
+                        <span class="role-icon"><?= icon('graduation') ?></span>
+                        <span class="role-info"><strong>Stagiaire</strong><span>Apprenez, échangez des compétences et progressez avec vos pairs</span></span>
+                        <span class="role-check" aria-hidden="true"></span>
+                    </button>
 
-                    <div class="role-card" data-role="formateur" onclick="selectRole(this)">
-                        <div class="role-icon formateur">👨‍🏫</div>
-                        <div class="role-info">
-                            <h3>Formateur</h3>
-                            <p>Encadrez les stagiaires et partagez votre expertise professionnelle</p>
-                        </div>
-                        <div class="role-check"></div>
-                    </div>
+                    <button type="button" class="role-card" data-role="formateur" aria-pressed="false" onclick="selectRole(this)">
+                        <span class="role-icon"><?= icon('presentation') ?></span>
+                        <span class="role-info"><strong>Formateur</strong><span>Encadrez les stagiaires et partagez votre expertise professionnelle</span></span>
+                        <span class="role-check" aria-hidden="true"></span>
+                    </button>
 
                 </div>
 
-                <button class="btn-continue" id="btn-continue" onclick="goToForm()">Continuer →</button>
+                <button class="btn-continue" id="btn-continue" type="button" disabled onclick="goToForm()">Continuer →</button>
                 <p class="login-link" style="margin-top:20px">Déjà un compte ? <a href="../connexion/index.php">Se
                         connecter</a></p>
             </div>
@@ -214,28 +171,27 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <div class="card">
                 <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" enctype="multipart/form-data">
                     <div class="card-header">
-                        <h2>Inscription</h2>
+                        <h1>Inscription</h1>
                         <p class="subtitle">Créez votre compte SkillSwap</p>
                     </div>
 
-                    <div class="role-badge" onclick="goBack()" title="Changer de rôle">
-                        <span id="badge-icon">🎓</span>
+                    <button type="button" class="role-badge" onclick="goBack()" aria-label="Changer de rôle">
+                        <?= icon('arrow-left') ?>
                         <span id="badge-label">Stagiaire</span>
-                        <span style="margin-left:4px;opacity:0.6">✕</span>
-                    </div>
+                    </button>
 
                     <div class="row-2">
                         <div class="field">
-                            <label>Nom</label>
-                            <input type="text" name="nom" value="<?php if (isset($_POST['nom']))
+                            <label for="nom">Nom</label>
+                            <input type="text" name="nom" id="nom" value="<?php if (isset($_POST['nom']))
                                 echo htmlspecialchars($_POST['nom']); ?>"
                                 placeholder="Nom de famille" />
                             <?php if (isset($err["nom"]))
                                 echo "<div style='color:red'>" . $err["nom"] . "</div>"; ?>
                         </div>
                         <div class="field">
-                            <label>Prénom</label>
-                            <input type="text" name="prenom"
+                            <label for="prenom">Prénom</label>
+                            <input type="text" name="prenom" id="prenom"
                                 value="<?php if (isset($_POST['prenom']))
                                     echo htmlspecialchars($_POST['prenom']); ?>"
                                 placeholder="Prénom" />
@@ -245,8 +201,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
 
                     <div class="field">
-                        <label>Email</label>
-                        <input type="email" name="email"
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email"
                             value="<?php if (isset($_POST['email']))
                                 echo htmlspecialchars($_POST['email']); ?>"
                             placeholder="votre.email@ismo.ma" />
@@ -255,10 +211,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
 
                     <div class="field filiere-field" id="filiere-field">
-                        <label>Filière</label>
+                        <label for="filiere">Filière</label>
                         <div class="select-wrap">
 
-                            <select name="filiere">
+                            <select name="filiere" id="filiere">
                                 <option value="">-- les choix --</option>
                                 <option value="DEV 101">DEV 101 - Développement Digital</option>
                                 <option value="INF 201">INF 201 - Infrastructure & Cloud</option>
@@ -270,26 +226,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         </div>
                     </div>
                     <div class="field photo-field">
-                        <label>Photo de profil</label>
-                        <div class="photo-upload" id="photoUpload" onclick="document.getElementById('photoInput').click()">
-                            <div class="photo-upload-content" id="photoContent">
-                                <div class="photo-icon">
+                        <label for="photoInput">Photo de profil</label>
+                        <button type="button" class="photo-upload" id="photoUpload" onclick="document.getElementById('photoInput').click()">
+                            <span class="photo-upload-content" id="photoContent">
+                                <span class="photo-icon">
                                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                                         <circle cx="12" cy="13" r="4" />
-                                    </svg>
-                                </div>
+                                    </svg></span>
                                 <span class="photo-text">Ajouter une photo</span>
-                                <span class="photo-hint">JPG, PNG ou WEBP - Max 2 Mo</span>
-                            </div>
-                            <img id="photoPreview" class="photo-preview" />
-                        </div>
+                                <span class="photo-hint">JPG, PNG ou WEBP - Max 2 Mo</span></span>
+                        </button>
                         <input type="file" id="photoInput" name="photo" accept="image/jpeg,image/png,image/webp" hidden onchange="previewPhoto(event)" />
                         <?php if (isset($err["photo"]))
                             echo "<div style='color:red'>" . $err["photo"] . "</div>"; ?>
                     </div>
                     <div class="field">
-                        <label>Mot de passe</label>
+                        <label for="password">Mot de passe</label>
                         <div class="password-wrapper">
                             <input type="password" name="password" id="password"
                                 value="<?php if (isset($_POST['password']))
@@ -297,11 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 placeholder="••••••••" />
                             <button type="button" class="toggle-pw" onclick="togglePassword('password', this)"
                                 aria-label="Afficher le mot de passe">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                    <circle cx="12" cy="12" r="3" />
-                                </svg>
+                                <?= icon('eye') ?>
                             </button>
                         </div>
                         <?php if (isset($err["password"]))
@@ -309,7 +258,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
 
                     <div class="field">
-                        <label>Confirmer le mot de passe</label>
+                        <label for="confirm_password">Confirmer le mot de passe</label>
                         <div class="password-wrapper">
                             <input type="password" name="confirm_password" id="confirm_password"
                                 value="<?php if (isset($_POST['confirm_password']))
@@ -317,11 +266,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 placeholder="••••••••" />
                             <button type="button" class="toggle-pw" onclick="togglePassword('confirm_password', this)"
                                 aria-label="Afficher le mot de passe">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                    <circle cx="12" cy="12" r="3" />
-                                </svg>
+                                <?= icon('eye') ?>
                             </button>
                         </div>
                         <?php if (isset($err["confirm_password"]))
@@ -329,7 +274,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
 
                     <div class="terms">
-                        <input type="checkbox" name="terms" id="terms-check" />
+                        <input type="checkbox" name="terms" id="terms-check" aria-label="Accepter les conditions d’utilisation et la politique de confidentialité" />
                         <span>J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique
                                 deconfidentialité</a></span>
                         <?php if (isset($err["terms"]))
@@ -350,38 +295,36 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     </main>
 
-    <div class="help-btn">?</div>
 
     <script>
         let selectedRole = null;
 
         const roleLabels = {
             stagiaire: {
-                label: 'Stagiaire',
-                icon: '🎓'
+                label: 'Stagiaire'
             },
             formateur: {
-                label: 'Formateur',
-                icon: '👨‍🏫'
+                label: 'Formateur'
             },
             admin: {
-                label: 'Administrateur',
-                icon: '🛡️'
+                label: 'Administrateur'
             }
         };
 
         function selectRole(card) {
-            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
-            card.classList.add('selected');
+            document.querySelectorAll('.role-card').forEach(option => {
+                option.classList.toggle('selected', option === card);
+                option.setAttribute('aria-pressed', String(option === card));
+            });
             selectedRole = card.dataset.role;
             const btn = document.getElementById('btn-continue');
             btn.classList.add('enabled');
+            btn.disabled = false;
         }
 
         function goToForm() {
             if (!selectedRole) return;
 
-            document.getElementById('badge-icon').textContent = roleLabels[selectedRole].icon;
             document.getElementById('badge-label').textContent = roleLabels[selectedRole].label;
             document.getElementById('role-input').value = selectedRole;
 
@@ -391,24 +334,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             document.getElementById('step-role').classList.remove('active');
             document.getElementById('step-form').classList.add('active');
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            document.getElementById('nom').focus();
         }
 
         function goBack() {
             document.getElementById('step-form').classList.remove('active');
             document.getElementById('step-role').classList.add('active');
+            const selectedCard = Array.from(document.querySelectorAll('.role-card')).find(card => card.dataset.role === selectedRole);
+            if (selectedCard) {
+                selectRole(selectedCard);
+                selectedCard.focus();
+            }
         }
 
         window.addEventListener('DOMContentLoaded', function () {
             var stepForm = document.getElementById('step-form');
             if (stepForm.classList.contains('active')) {
                 var roleInput = document.getElementById('role-input');
-                if (roleInput.value) {
+                if (Object.hasOwn(roleLabels, roleInput.value)) {
                     selectedRole = roleInput.value;
-                    document.getElementById('badge-icon').textContent = roleLabels[selectedRole].icon;
+
                     document.getElementById('badge-label').textContent = roleLabels[selectedRole].label;
                     document.getElementById('filiere-field').classList.toggle('hidden', selectedRole !== 'stagiaire');
                 }
@@ -430,10 +375,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (!file) return;
             var reader = new FileReader();
             reader.onload = function (e) {
-                var preview = document.getElementById('photoPreview');
+                const upload = document.getElementById('photoUpload');
+                let preview = upload.querySelector('.photo-preview');
+                if (!preview) {
+                    preview = new Image();
+                    preview.className = 'photo-preview';
+                    preview.alt = 'Aperçu de la photo';
+                    upload.appendChild(preview);
+                }
                 preview.src = e.target.result;
-                preview.style.display = 'block';
-                preview.parentElement.classList.add('has-image');
+                upload.classList.add('has-image');
             };
             reader.readAsDataURL(file);
         }

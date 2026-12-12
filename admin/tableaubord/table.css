@@ -2,25 +2,12 @@
   box-sizing: border-box;
 }
 
-:root {
-  --bg: #f0effa;
-  --surface: #ffffff;
-  --surface-soft: #f5f6fe;
-  --border: #e6e4f4;
-  --text: #12102a;
-  --muted: #6f6c8f;
-  --blue: #6366f1;
-  --blue-soft: #ede9fe;
-  --green: #059669;
-  --orange: #f59e0b;
-  --warning: #fb923c;
-  --radius: 26px;
-}
+
 
 html,
 body {
-    font-family: 'Manrope', sans-serif;
-    background: #f7f7fd;
+    font-family: var(--font-ui);
+    background: var(--canvas);
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     -webkit-font-smoothing: antialiased;
@@ -33,7 +20,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     letter-spacing: -0.02em;
 }
 
@@ -41,7 +28,7 @@ h6 {
   font-size: 2.35rem;
   font-weight: 700;
   line-height: 1.15;
-  color: #12102a;
+  color: var(--text);
   margin: 0;
 }
 
@@ -53,7 +40,7 @@ h6 {
 .content-area {
   padding: 0 14px 100px 0;
   min-height: calc(100vh - var(--header-h, 64px));
-  background: #f7f7fd;
+  background: var(--canvas);
   flex: 1;
 }
 
@@ -97,7 +84,7 @@ h6 {
 
 .stat-head strong {
   font-size: 0.95rem;
-  color: #6f6c8f;
+  color: var(--muted);
   font-weight: 700;
   line-height: 1.3;
 }
@@ -155,7 +142,7 @@ h6 {
 }
 
 .stat-number {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 2.6rem;
   font-weight: 700;
   color: #111d33;
@@ -232,7 +219,7 @@ h6 {
 
 .card-title {
   font-size: 1rem;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
   margin-bottom: 24px;
 }
@@ -243,8 +230,8 @@ h6 {
   border-radius: 50%;
   margin: 0 auto 24px;
   background: conic-gradient(
-    #7c3aed 0deg 64deg,
-    #059669 64deg 80deg,
+    var(--accent) 0deg 64deg,
+    var(--success) 64deg 80deg,
     #f59e0b 80deg 98deg,
     #e9e5fa 98deg 360deg
   );
@@ -280,8 +267,8 @@ h6 {
   border-radius: 999px;
 }
 
-.legend-blue { background: #7c3aed; }
-.legend-green { background: #059669; }
+.legend-blue { background: var(--accent); }
+.legend-green { background: var(--success); }
 .legend-orange { background: #f59e0b; }
 
 .activity-item {
@@ -307,7 +294,7 @@ h6 {
 
 .activity-item p strong {
   display: block;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
   margin-bottom: 4px;
 }

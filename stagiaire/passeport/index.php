@@ -31,15 +31,11 @@ try{
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Passeport</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="../../1-css/style.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../1-css/style.css" />
 </head>
 
-<body>
+<body class="app">
   <div class="layout">
     <?php
 $base = '../../';
@@ -48,13 +44,13 @@ $activeNav = 'passport';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="main">
+    <main id="main-content" tabindex="-1" class="main">
       <section class="passport-top">
         <div>
-          <h1 class="page-title">Votre profil complet </h1>
-          <p class="page-label">Mon passeport de compétences est exportable pour valoriser vos acquis</p>
+          <h1 class="page-title">Passeport de compétences</h1>
+          <p class="page-label">Retrouvez vos compétences validées et vos badges.</p>
         </div>
-        <button class="export-btn" onclick="window.print()">Exporter en PDF</button>
+        <button class="export-btn" onclick="window.print()"><?= icon('download') ?> Exporter en PDF</button>
       </section>
 
       <section class="passport-summary">
@@ -97,7 +93,7 @@ $activeNav = 'passport';
 
       <section class="passport-grid">
         <article class="card competencies-card">
-          <div class="card-title">Compétences validées</div>
+          <h2 class="card-title">Compétences validées</h2>
           <div class="competence-list">
             <?php if (empty($competencesvalidees)): ?>
               <div class="no-competences">Aucune compétence validée pour le moment.</div>
@@ -113,7 +109,7 @@ $activeNav = 'passport';
         </article>
 
         <article class="card badges-card">
-          <div class="card-title">Badges obtenus</div>
+          <h2 class="card-title">Badges obtenus</h2>
           <div class="badge-grid">
             <?php if (empty($badges)): ?>
               <div class="no-badges">Aucun badge obtenu pour le moment.</div>

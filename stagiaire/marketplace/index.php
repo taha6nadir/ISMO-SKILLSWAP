@@ -44,14 +44,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['pub'])) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Marketplace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../1-css/style.css" />
   <link rel="stylesheet" href="../../1-css/marcketplace.css" />
+  <link rel="stylesheet" href="../../1-css/style.css" />
 </head>
 
-<body>
+<body class="app marketplace-page">
   <div class="layout">
     <?php
 $base = '../../';
@@ -60,7 +57,7 @@ $activeNav = 'marketplace';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="main" data-role="<?php echo $role; ?>">
+    <main id="main-content" tabindex="-1" class="main" data-role="<?php echo $role; ?>">
       <?php if (isset($_GET["msg"])): ?>
         <div id="toastMsg" class="toast success">✅ <?php echo $_GET["msg"]; ?></div>
       <?php elseif (isset($_GET["error"])): ?>
@@ -69,10 +66,10 @@ $activeNav = 'marketplace';
 
       <div class="page-header">
         <div>
-          <div class="page-title">Marketplace - Demandes d'aide</div>
+          <h1 class="page-title">Marketplace - Demandes d'aide</h1>
           <div class="page-sub">Trouvez des demandes auxquelles vous pouvez répondre ou publiez la vôtre</div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="ouvrirModal('modalAjout')">+ publier une demande</button>
+        <button type="button" class="btn btn-primary" onclick="ouvrirModal('modalAjout')"><?= icon('plus') ?> Publier une demande</button>
       </div>
 
       <form method="GET" action="index.php" style="display:contents;">
@@ -82,11 +79,11 @@ $activeNav = 'marketplace';
               <circle cx="11" cy="11" r="7" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input name="search" type="search" placeholder="Rechercher par mot-clé, compétence, technologie..."
+            <input name="search" type="search" aria-label="Rechercher une demande" placeholder="Rechercher par mot-clé, compétence, technologie..."
               value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>" />
           </div>
           <div class="control-group right-group">
-            <select name="filiere">
+            <select name="filiere" aria-label="Filière">
               <option value="all">Toutes les filières</option>
               <?php
               include_once("../../database/config.php");

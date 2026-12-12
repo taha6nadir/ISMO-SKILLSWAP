@@ -1,17 +1,4 @@
-:root {
-  --bg: #f0effa;
-  --surface: #ffffff;
-  --surface-soft: #f5f6fe;
-  --border: #e6e4f4;
-  --text: #12102a;
-  --muted: #6f6c8f;
-  --blue: #7c3aed;
-  --blue-soft: #ede9fe;
-  --green: #059669;
-  --orange: #f59e0b;
-  --danger: #f43f5e;
-  --radius: 24px;
-}
+
 
 * {
   box-sizing: border-box;
@@ -19,8 +6,8 @@
 
 html,
 body {
-    font-family: 'Manrope', sans-serif;
-    background: #f7f7fd;
+    font-family: var(--font-ui);
+    background: var(--canvas);
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     -webkit-font-smoothing: antialiased;
@@ -34,7 +21,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     letter-spacing: -0.02em;
 }
 
@@ -57,7 +44,7 @@ input {
 .content-area {
   padding: 0 14px 100px 0;
   min-height: calc(100vh - var(--header-h, 64px));
-  background: #f7f7fd;
+  background: var(--canvas);
   flex: 1;
 }
 

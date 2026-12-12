@@ -1,17 +1,4 @@
-:root {
-  --bg: #f0effa;
-  --surface: #ffffff;
-  --surface-soft: #f5f6fe;
-  --border: #e6e4f4;
-  --text: #12102a;
-  --muted: #6f6c8f;
-  --blue: #6366f1;
-  --blue-soft: #ede9fe;
-  --green: #059669;
-  --orange: #f59e0b;
-  --danger: #f43f5e;
-  --radius: 24px;
-}
+
 
 * {
   box-sizing: border-box;
@@ -19,8 +6,8 @@
 
 html,
 body {
-    font-family: 'Manrope', sans-serif;
-    background: #f7f7fd;
+    font-family: var(--font-ui);
+    background: var(--canvas);
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     -webkit-font-smoothing: antialiased;
@@ -33,7 +20,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-ui);
     letter-spacing: -0.02em;
 }
 
@@ -56,7 +43,7 @@ input {
 .content-area {
   padding: 0 14px 100px 0;
   min-height: calc(100vh - var(--header-h, 64px));
-  background: #f7f7fd;
+  background: var(--canvas);
   flex: 1;
 }
 
@@ -120,10 +107,10 @@ input {
 }
 
 .kpi-value {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.8rem;
   font-weight: 800;
-  color: #17143a;
+  color: var(--navy);
 }
 
 .kpi-trend {
@@ -154,10 +141,10 @@ input {
 
 .chart-section h2 {
   margin: 0 0 20px;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #17143a;
+  color: var(--navy);
   letter-spacing: -0.1px;
 }
 
@@ -185,14 +172,14 @@ input {
 .axis-label {
   font-size: 12px;
   fill: var(--muted);
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
 }
 
 .pie-label {
   font-size: 12px;
   fill: var(--blue);
   font-weight: 600;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
 }
 
 /* Top Mentors Section */
@@ -206,10 +193,10 @@ input {
 
 .top-mentors h2 {
   margin: 0 0 20px;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #17143a;
+  color: var(--navy);
   letter-spacing: -0.1px;
 }
 
@@ -234,7 +221,7 @@ input {
 }
 
 .mentor-rank {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 1rem;
   font-weight: 700;
   color: var(--muted);
@@ -251,7 +238,7 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: 0.9rem;
   flex-shrink: 0;
@@ -262,10 +249,10 @@ input {
 }
 
 .mentor-name {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.95rem;
   font-weight: 700;
-  color: #17143a;
+  color: var(--navy);
   letter-spacing: -0.1px;
   margin-bottom: 2px;
 }
@@ -287,9 +274,9 @@ input {
 }
 
 .rating {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
-  color: #17143a;
+  color: var(--navy);
   font-size: 0.9rem;
 }
 

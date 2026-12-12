@@ -32,11 +32,10 @@ if (!in_array($statusFilter, $statusWhitelist)) $statusFilter = '';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Mes demandes</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="../../1-css/style.css">
 </head>
-<body>
+<body class="app">
   <div class="layout">
     <?php
 $base = '../../';
@@ -45,8 +44,8 @@ $activeNav = 'requests';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="main">
-      <div class="page-title">Mes demandes d'aide</div>
+    <main id="main-content" tabindex="-1" class="main">
+      <h1 class="page-title">Mes demandes d'aide</h1>
       <div class="page-sub">Gérez vos demandes et suivez leur progression</div>
 
       <?php if (isset($_GET['message'])): ?>

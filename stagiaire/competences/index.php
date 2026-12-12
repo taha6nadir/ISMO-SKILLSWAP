@@ -69,14 +69,11 @@ try {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMO-SkillSwap – Mes compétences</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="../../1-css/style.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../1-css/style.css">
 </head>
 
-<body>
+<body class="app">
   <div class="layout">
     <?php
 $base = '../../';
@@ -85,7 +82,7 @@ $activeNav = 'skills';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="main">
+    <main id="main-content" tabindex="-1" class="main">
       <div class="page-top">
         <div>
           <h1 class="page-title">Mes compétences</h1>

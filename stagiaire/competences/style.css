@@ -1,19 +1,11 @@
-:root {
-  --accent-soft: #8b5cf6;
-  --gray-bg: #f5f4fc;
-  --gray-text: #6f6c8f;
-  --border: #e9e8f5;
-  --text-dark: #17143a;
-  --green: #10b981;
-  --orange: #f59e0b;
-}
+
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   background: var(--gray-bg);
   color: var(--text-dark);
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
 }
 
 .main {
@@ -44,7 +36,7 @@ body {
 }
 
 .btn-add {
-  background: #17143a;
+  background: var(--navy);
   color: white;
   border: none;
   border-radius: 8px;
@@ -54,11 +46,11 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
 }
 
 .btn-add:hover {
-  background: #201a4a;
+  background: var(--navy-mid);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(23, 20, 58, 0.2);
 }
@@ -98,7 +90,7 @@ body {
 
 .stat-valid .stat-icon-wrap {
   background: #d1fae5;
-  color: #059669;
+  color: var(--success);
 }
 
 .stat-pending .stat-icon-wrap {
@@ -113,7 +105,7 @@ body {
 
 .stat-total .stat-icon-wrap {
   background: #e0e7ff;
-  color: #7c3aed;
+  color: var(--accent);
 }
 
 .stat-icon-wrap svg {
@@ -136,7 +128,7 @@ body {
 }
 
 .progress-bar {
-  background: #e8e6f5;
+  background: var(--border);
   border-radius: 999px;
   height: 10px;
   position: relative;
@@ -147,7 +139,7 @@ body {
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #10b981, #059669);
+  background: linear-gradient(90deg, var(--success), var(--success));
   transition: width 0.6s ease;
 }
 
@@ -189,7 +181,7 @@ body {
 }
 
 .skill-card.validee {
-  border-top: 4px solid #059669;
+  border-top: 4px solid var(--success);
 }
 
 .skill-card.en_attente {
@@ -242,8 +234,8 @@ body {
   align-self: flex-start;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #f1f0fa;
-  color: #6f6c8f;
+  background: var(--border);
+  color: var(--muted);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -253,7 +245,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  color: #6f6c8f;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
@@ -300,7 +292,7 @@ body {
       background: none;
       border: none;
       font-size: 26px;
-      color: #6f6c8f;
+      color: var(--muted);
       cursor: pointer;
       width: 36px;
       height: 36px;
@@ -311,7 +303,7 @@ body {
     }
 
     .modal-window .modal-close:hover {
-      background: #f5f6fe;
+      background: var(--canvas);
     }
 
     .modal-window .modal-body {
@@ -324,21 +316,21 @@ body {
     .modal-window .modal-label {
       font-weight: 600;
       font-size: 0.85rem;
-      color: #12102a;
+      color: var(--text);
     }
 
     .modal-window .modal-input {
       padding: 12px 14px;
-      border: 1px solid #e9e8f5;
+      border: 1px solid var(--border);
       border-radius: 12px;
       font-size: 0.9rem;
-      font-family: 'Manrope', sans-serif;
+      font-family: var(--font-ui);
       outline: none;
       width: 100%;
     }
 
     .modal-window .modal-input:focus {
-      border-color: #7c3aed;
+      border-color: var(--accent);
     }
 
     .modal-window .modal-footer {
@@ -348,8 +340,8 @@ body {
     }
 
     .modal-window .btn-cancel {
-      background: #f5f6fe;
-      color: #12102a;
+      background: var(--canvas);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -359,15 +351,15 @@ body {
       border: none;
       cursor: pointer;
       font-weight: 600;
-      font-family: 'Manrope', sans-serif;
+      font-family: var(--font-ui);
     }
 
     .modal-window .btn-cancel:hover {
-      background: #e8e6f5;
+      background: var(--border);
     }
 
     .modal-window .btn-primary {
-      background: #17143a;
+      background: var(--navy);
       color: #fff;
       display: inline-flex;
       align-items: center;
@@ -378,11 +370,11 @@ body {
       border: none;
       cursor: pointer;
       font-weight: 600;
-      font-family: 'Manrope', sans-serif;
+      font-family: var(--font-ui);
     }
 
     .modal-window .btn-primary:hover {
-      background: #201a4a;
+      background: var(--navy-mid);
     }
 
 .btn-supprimer {
@@ -398,7 +390,7 @@ body {
   color: #e11d48;
   font-size: 0.8rem;
   font-weight: 600;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   cursor: pointer;
   text-decoration: none;
   transition: background 0.15s;
@@ -412,12 +404,12 @@ body {
   .main { padding-right: 16px; }
   .page-top { flex-direction: column; }
   .btn-add { width: 100%; text-align: center; }
-  .stats-row { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 
 @media (max-width: 700px) {
   .page-title { font-size: 1.35rem; }
-  .stat-box { padding: 16px; }
+  .stat-box { padding: 12px; gap: 8px; }
   .stat-num { font-size: 1.4rem; }
   .stat-icon-wrap { width: 40px; height: 40px; }
   .stat-icon-wrap svg { width: 18px; height: 18px; }

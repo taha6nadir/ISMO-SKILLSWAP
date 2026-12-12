@@ -67,14 +67,9 @@ try {
   <title>Statistiques</title>
   <link rel="stylesheet" href="stat.css" />
   <link rel="stylesheet" href="../../1-css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
 </head>
 
-<body>
+<body class="app">
   <div class="layout">
     <?php
 $base = '../../';
@@ -83,7 +78,7 @@ $activeNav = 'stats';
 <?php include __DIR__ . '/../../partials/sidebar.php'; ?>
 <?php include __DIR__ . '/../../partials/header.php'; ?>
 
-    <main class="content-area">
+    <main id="main-content" tabindex="-1" class="content-area">
       <div class="page-header">
         <div>
           <h1>Statistiques</h1>

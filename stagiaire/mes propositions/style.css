@@ -1,28 +1,11 @@
-:root {
-  --navy: #17143a;
-  --navy-mid: #201a4a;
-  --navy-light: #2a1b5e;
-  --accent: #7c3aed;
-  --accent-soft: #8b5cf6;
-  --white: #ffffff;
-  --gray-bg: #f5f4fc;
-  --gray-text: #6f6c8f;
-  --border: #e8e6f5;
-  --text-dark: #17143a;
-  --sidebar-w: 220px;
-  --header-h: 64px;
-  --green: #10b981;
-  --orange: #fb923c;
-  --purple: #8b5cf6;
-  --red: #f43f5e;
-}
+
 
 * { box-sizing: border-box; }
 
 html, body {
   height: 100%;
   margin: 0;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   background: var(--gray-bg);
   color: var(--text-dark);
 }
@@ -187,7 +170,7 @@ html, body {
   color: var(--text-dark);
   font-weight: 600;
   font-size: 0.9rem;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-ui);
   cursor: pointer;
   transition: all 0.2s;
 }
